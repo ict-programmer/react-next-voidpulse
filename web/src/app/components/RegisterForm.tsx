@@ -26,7 +26,9 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({}) => {
     watch,
     formState: { errors },
   } = useForm<Inputs>();
-  const onSubmit: SubmitHandler<Inputs> = (data) => mutateAsync(data);
+  const onSubmit: SubmitHandler<Inputs> = (data) => {
+    mutateAsync(data);
+  };
 
   return (
     <div className="page">
@@ -41,6 +43,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({}) => {
               {/* register your input into the hook by invoking the "register" function */}
               <Input
                 placeholder="email"
+                autoComplete="email"
                 type="email"
                 {...register("email", { required: true })}
               />
@@ -48,6 +51,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({}) => {
               {/* include validation with required or other standard HTML validation rules */}
               <Input
                 placeholder="password"
+                autoComplete="current-password"
                 type="password"
                 {...register("password", { required: true })}
               />
