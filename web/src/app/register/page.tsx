@@ -1,7 +1,8 @@
-"use client"
+"use client";
 import React from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { trpc } from "../utils/trpc";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
@@ -42,7 +43,7 @@ const Page: React.FC = () => {
     onSuccess: (data) => {
       if ("user" in data) {
         utils.getMe.setData(undefined, { user: data.user });
-		router.push("/");
+        router.push("/");
       }
     },
     onError: (err) => {
@@ -138,6 +139,9 @@ const Page: React.FC = () => {
               Enter
             </Button>
           </form>
+          <Link href="/login" className="">
+            already have an account? log in
+          </Link>
         </div>
       </div>
     </div>
