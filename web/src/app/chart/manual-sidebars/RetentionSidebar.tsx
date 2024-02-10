@@ -40,7 +40,10 @@ export const RetentionSidebar: React.FC<InsightSidebarProps> = ({}) => {
   return (
     <>
       {/* Choosing metrics */}
-      <SidebarHeader>Retention</SidebarHeader>
+      <HeaderButton>
+        {/* Uniquely has no plus button, so needs extra styling to match size */}
+        <div className="py-1">Retention </div>
+      </HeaderButton>
       {/* Display all chosen metrics  */}
       {localMetrics.map((m, idx) => (
         <MetricBlock
@@ -116,7 +119,6 @@ export const RetentionSidebar: React.FC<InsightSidebarProps> = ({}) => {
         })}
         {addNewGlobalFilter ? (
           <>
-            <LineSeparator />
             <FilterBlock
               filter={{}}
               onFilterDefined={(filter) => {
