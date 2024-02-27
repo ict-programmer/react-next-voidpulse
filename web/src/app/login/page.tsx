@@ -99,6 +99,12 @@ const Page: React.FC = () => {
                   },
                 })}
               />
+              <Link
+                href="/forgot-password"
+                className="text-primary-500 underline self-center"
+              >
+                forgot password?
+              </Link>
               {errors.password && (
                 <ErrorMessage>{errors.password.message}</ErrorMessage>
               )}
