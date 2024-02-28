@@ -1,7 +1,7 @@
 "use client";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect } from "react";
-import { LoadingSpinner } from "../../ui/LoadingSpinner";
+import { FullScreenLoading } from "../../ui/FullScreenLoading";
 import { trpc } from "../../utils/trpc";
 
 export const ConfirmEmail: React.FC = ({}) => {
@@ -26,11 +26,7 @@ export const ConfirmEmail: React.FC = ({}) => {
     return <div>{error.message}</div>;
   }
 
-  return (
-    <div className="w-full h-screen bg-primary-900 flex justify-center items-center">
-      <LoadingSpinner size={50} />
-    </div>
-  );
+  return <FullScreenLoading />;
 };
 
 export default trpc.withTRPC(ConfirmEmail);
